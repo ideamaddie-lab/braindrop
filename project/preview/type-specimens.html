@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family:'General Sans'; src:url('../fonts/GeneralSans-Variable.ttf') format('truetype'); font-weight:100 900; font-style:normal; }
+@font-face { font-family:'General Sans'; src:url('../fonts/GeneralSans-VariableItalic.ttf') format('truetype'); font-weight:100 900; font-style:italic; }
+:root {
+  --ink-900:#0F0C24;--ink-600:#3D3560;--ink-400:#6B6388;--ink-200:#A8A2C0;
+  --paper-100:#F8F5F2;--paper-200:#E8E3DC;
+  --sans:'General Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body { background:var(--ink-900); padding:24px 28px; font-family:var(--sans); }
+.label { font-size:11px; font-family:var(--mono); color:var(--ink-400); margin-bottom:4px; letter-spacing:0.04em; }
+.block { margin-bottom:20px; }
+.weights { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-end; }
+.w { display:flex; flex-direction:column; gap:3px; }
+</style></head><body>
+<div class="block">
+  <div class="label">General Sans — weights in use</div>
+  <div class="weights">
+    <div class="w">
+      <span style="font-size:30px;font-weight:400;color:var(--paper-100);letter-spacing:-0.01em;">Regular</span>
+      <span style="font-size:11px;font-family:var(--mono);color:var(--ink-400);">400 — body, UI text</span>
+    </div>
+    <div class="w">
+      <span style="font-size:30px;font-weight:500;color:var(--paper-100);letter-spacing:-0.01em;">Medium</span>
+      <span style="font-size:11px;font-family:var(--mono);color:var(--ink-400);">500 — headings, buttons</span>
+    </div>
+    <div class="w">
+      <span style="font-size:30px;font-weight:600;color:var(--paper-100);letter-spacing:-0.01em;">Semibold</span>
+      <span style="font-size:11px;font-family:var(--mono);color:var(--ink-400);">600 — display, rare</span>
+    </div>
+  </div>
+</div>
+<div style="border-top:1px solid var(--ink-600);padding-top:16px;">
+  <div class="label">Sentence case — always</div>
+  <div style="display:flex;gap:36px;align-items:baseline;margin-top:6px;">
+    <div>
+      <div style="font-size:11px;color:var(--ink-400);margin-bottom:4px;">✓ correct</div>
+      <div style="font-size:20px;font-weight:500;color:var(--paper-100);">Start a drop</div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-400);margin-bottom:4px;">✗ never</div>
+      <div style="font-size:20px;font-weight:500;color:var(--ink-400);text-decoration:line-through;">START A DROP</div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-400);margin-bottom:4px;">✗ no bold</div>
+      <div style="font-size:20px;font-weight:700;color:var(--ink-400);text-decoration:line-through;">Bold weight</div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,382 @@
+/* ============================================================
+   BRAINDROP DESIGN SYSTEM — v1.0
+   colors_and_type.css
+   All color and typography CSS custom properties.
+   Dark-first. No light mode.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   FONTS
+   General Sans via Fontshare CDN (400, 500, 600)
+   JetBrains Mono via Google Fonts (400)
+   ------------------------------------------------------------ */
+/* General Sans — variable font (local) */
+@font-face {
+  font-family: 'General Sans';
+  src: url('fonts/GeneralSans-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('fonts/GeneralSans-VariableItalic.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* JetBrains Mono — variable font (local) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/JetBrainsMono-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/JetBrainsMono-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+
+  /* ----------------------------------------------------------
+     COLOR — ACCENT PRIMARIES
+     ---------------------------------------------------------- */
+  --color-sky:    #6AD7FE;  /* AI reflection / calm / exhale */
+  --color-flush:  #FEAAAA;  /* Human input / warmth / activated */
+  --color-indigo: #6B5BFF;  /* Action / CTAs / brand anchor */
+
+  /* Gradient — logo mark & AI-generating state ONLY */
+  --gradient-brand: linear-gradient(135deg, #6AD7FE 0%, #6B5BFF 50%, #FEAAAA 100%);
+
+  /* ----------------------------------------------------------
+     COLOR — INK SCALE (backgrounds / surfaces)
+     ---------------------------------------------------------- */
+  --ink-900: #0F0C24;  /* Deepest background — canonical app base */
+  --ink-800: #1A1533;  /* Primary surface — cards, modals */
+  --ink-700: #2A2348;  /* Elevated surface — hover, inputs */
+  --ink-600: #3D3560;  /* Borders, dividers */
+  --ink-400: #6B6388;  /* Muted text, timestamps (bg context) */
+  --ink-200: #A8A2C0;  /* Secondary text */
+
+  /* ----------------------------------------------------------
+     COLOR — PAPER SCALE (text)
+     ---------------------------------------------------------- */
+  --paper-100: #F8F5F2;  /* Primary text on dark */
+  --paper-200: #E8E3DC;  /* Softer text on dark */
+  --paper-400: #C0B8AD;  /* Tertiary text on dark */
+
+  /* ----------------------------------------------------------
+     COLOR — SEMANTIC TOKENS
+     ---------------------------------------------------------- */
+  --color-success: #6AD7FE;  /* Reuses Sky */
+  --color-warning: #FEAAAA;  /* Reuses Flush */
+  --color-error:   #FF6B7A;  /* Punchier Flush for real errors */
+
+  /* ----------------------------------------------------------
+     COLOR — SEMANTIC ALIASES (UI roles)
+     ---------------------------------------------------------- */
+  --bg-base:       var(--ink-900);   /* App background */
+  --bg-surface:    var(--ink-800);   /* Card / modal surface */
+  --bg-elevated:   var(--ink-700);   /* Inputs, hover states */
+  --border-color:  var(--ink-600);   /* Borders and dividers */
+  --text-primary:  var(--paper-100); /* Primary text */
+  --text-secondary:var(--ink-200);   /* Secondary / supporting text */
+  --text-muted:    var(--ink-400);   /* Timestamps, inactive */
+  --text-ai:       var(--color-sky); /* AI reflection text */
+  --text-user:     var(--paper-100); /* User-entered text */
+  --cta-bg:        var(--color-indigo);
+  --cta-text:      var(--paper-100);
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — FONT FAMILIES
+     ---------------------------------------------------------- */
+  --font-sans: 'General Sans', 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — WEIGHTS
+     ---------------------------------------------------------- */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  /* Never 700 or heavier */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — TYPE SCALE
+     ---------------------------------------------------------- */
+  --text-display:    56px;
+  --text-h1:         40px;
+  --text-h2:         28px;
+  --text-h3:         20px;
+  --text-body-lg:    18px;
+  --text-body:       16px;
+  --text-body-sm:    14px;
+  --text-caption:    12px;
+  --text-mono-sm:    13px;
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — LINE HEIGHTS
+     ---------------------------------------------------------- */
+  --lh-display:   1.05;
+  --lh-h1:        1.1;
+  --lh-h2:        1.2;
+  --lh-h3:        1.3;
+  --lh-body:      1.5;
+  --lh-body-sm:   1.45;
+  --lh-caption:   1.4;
+  --lh-mono:      1.4;
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — LETTER SPACING
+     ---------------------------------------------------------- */
+  --tracking-display:  -0.02em;
+  --tracking-heading:  -0.01em;
+  --tracking-body:     0;
+  --tracking-caption:  0.01em;
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — SEMANTIC TYPE ROLES
+     ---------------------------------------------------------- */
+  /* Apply these as shorthand classes or semantic vars */
+  --type-display:    var(--weight-medium) var(--text-display)/var(--lh-display) var(--font-sans);
+  --type-h1:         var(--weight-medium) var(--text-h1)/var(--lh-h1) var(--font-sans);
+  --type-h2:         var(--weight-medium) var(--text-h2)/var(--lh-h2) var(--font-sans);
+  --type-h3:         var(--weight-medium) var(--text-h3)/var(--lh-h3) var(--font-sans);
+  --type-body-lg:    var(--weight-regular) var(--text-body-lg)/var(--lh-body) var(--font-sans);
+  --type-body:       var(--weight-regular) var(--text-body)/var(--lh-body) var(--font-sans);
+  --type-body-sm:    var(--weight-regular) var(--text-body-sm)/var(--lh-body-sm) var(--font-sans);
+  --type-caption:    var(--weight-regular) var(--text-caption)/var(--lh-caption) var(--font-sans);
+  --type-mono:       var(--weight-regular) var(--text-mono-sm)/var(--lh-mono) var(--font-mono);
+
+  /* ----------------------------------------------------------
+     SPACING SCALE (base unit: 4px)
+     ---------------------------------------------------------- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* ----------------------------------------------------------
+     BORDER RADIUS
+     ---------------------------------------------------------- */
+  --radius-sm:   8px;   /* Compact elements */
+  --radius-md:   10px;  /* Inputs, buttons */
+  --radius-lg:   12px;  /* Standard cards */
+  --radius-xl:   20px;  /* Modals, sheets */
+  --radius-full: 9999px; /* Pills, tags */
+
+  /* ----------------------------------------------------------
+     MOTION
+     ---------------------------------------------------------- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast:   200ms;
+  --duration-base:   300ms;
+  --duration-slow:   500ms;
+  /* No spring. No bounce. Motion feels like breath. */
+
+  /* ----------------------------------------------------------
+     ELEVATION (value-based — no colored shadows)
+     ---------------------------------------------------------- */
+  /* Level 0 = Ink 900 base */
+  /* Level 1 = Ink 800 surface */
+  /* Level 2 = Ink 700 elevated */
+  /* Level 3 = Ink 600 border/outline */
+  --shadow-subtle: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-float:  0 4px 16px rgba(0, 0, 0, 0.45);
+  /* No drop shadows with color tints */
+
+}
+
+/* ------------------------------------------------------------
+   GLOBAL BASE STYLES
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font: var(--type-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------
+   SEMANTIC TYPE CLASSES
+   ------------------------------------------------------------ */
+.display {
+  font-size: var(--text-display);
+  line-height: var(--lh-display);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-display);
+  font-family: var(--font-sans);
+}
+.h1 {
+  font-size: var(--text-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-display);
+  font-family: var(--font-sans);
+}
+.h2 {
+  font-size: var(--text-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
+  font-family: var(--font-sans);
+}
+.h3 {
+  font-size: var(--text-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
+  font-family: var(--font-sans);
+}
+.body-lg {
+  font-size: var(--text-body-lg);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-body);
+}
+.body {
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-body);
+}
+.body-sm {
+  font-size: var(--text-body-sm);
+  line-height: var(--lh-body-sm);
+  font-weight: var(--weight-regular);
+}
+.caption {
+  font-size: var(--text-caption);
+  line-height: var(--lh-caption);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-caption);
+}
+.mono {
+  font-size: var(--text-mono-sm);
+  line-height: var(--lh-mono);
+  font-weight: var(--weight-regular);
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-caption);
+}
+
+/* ------------------------------------------------------------
+   COMPONENT BASE STYLES
+   ------------------------------------------------------------ */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font: var(--type-body);
+  font-weight: var(--weight-medium);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  transition: background var(--duration-base) var(--ease-default),
+              opacity var(--duration-base) var(--ease-default);
+  white-space: nowrap;
+  letter-spacing: var(--tracking-body);
+}
+.btn-primary {
+  background: var(--color-indigo);
+  color: var(--paper-100);
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--paper-200);
+  border: 1px solid var(--border-color);
+}
+.btn-ghost:hover {
+  background: var(--bg-elevated);
+  color: var(--paper-100);
+}
+.btn-text {
+  background: transparent;
+  color: var(--ink-200);
+  padding: var(--space-2) var(--space-3);
+}
+.btn-text:hover {
+  color: var(--paper-100);
+}
+
+/* Cards */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.card:hover {
+  background: var(--bg-elevated);
+}
+
+/* Input */
+.input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font: var(--type-body-lg);
+  font-family: var(--font-sans);
+  padding: var(--space-4) var(--space-5);
+  width: 100%;
+  outline: none;
+  transition: border-color var(--duration-base) var(--ease-default);
+}
+.input:focus {
+  border-color: var(--color-indigo);
+}
+.input::placeholder {
+  color: var(--ink-400);
+}
+
+/* AI Reflection bar */
+.reflection-bar {
+  border-left: 2px solid var(--color-sky);
+  padding-left: var(--space-4);
+  color: var(--color-sky);
+}
+
+/* Tag / pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+  font-family: var(--font-sans);
+  background: var(--bg-elevated);
+  color: var(--ink-200);
+  border: 1px solid var(--border-color);
+}

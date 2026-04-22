@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--ink-900); padding: 20px; font-family: var(--font-sans); display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.swatch { display: flex; align-items: center; gap: 12px; flex: 1 1 calc(33% - 8px); min-width: 160px; }
+.dot { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.1); }
+.info { display: flex; flex-direction: column; gap: 2px; }
+.label { font-size: 13px; font-weight: 500; color: var(--paper-100); }
+.hex { font-size: 12px; font-family: var(--font-mono); color: var(--ink-200); }
+.use { font-size: 11px; color: var(--ink-400); }
+</style></head><body>
+<div class="swatch"><div class="dot" style="background:#F8F5F2;"></div><div class="info"><span class="label">Paper 100</span><span class="hex">#F8F5F2</span><span class="use">Primary text on dark</span></div></div>
+<div class="swatch"><div class="dot" style="background:#E8E3DC;"></div><div class="info"><span class="label">Paper 200</span><span class="hex">#E8E3DC</span><span class="use">Softer text on dark</span></div></div>
+<div class="swatch"><div class="dot" style="background:#C0B8AD;"></div><div class="info"><span class="label">Paper 400</span><span class="hex">#C0B8AD</span><span class="use">Tertiary text on dark</span></div></div>
+</body></html>

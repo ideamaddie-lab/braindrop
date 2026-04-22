@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--ink-900); padding: 20px; font-family: var(--font-sans); display: flex; flex-direction: column; gap: 12px; max-width: 400px; }
+.label { font-size: 11px; font-family: var(--font-mono); color: var(--ink-400); letter-spacing: 0.04em; margin-bottom: 6px; }
+.card { background: var(--ink-800); border: 1px solid var(--ink-600); border-radius: 12px; padding: 18px 20px; transition: background 300ms cubic-bezier(0.4,0,0.2,1); cursor: pointer; }
+.card:hover { background: var(--ink-700); }
+.ts { font-family: var(--font-mono); font-size: 13px; color: var(--ink-400); margin-bottom: 8px; }
+.entry-text { font-size: 16px; color: var(--paper-100); line-height: 1.5; }
+.reflection { border-left: 2px solid var(--color-sky); padding-left: 14px; margin-top: 12px; }
+.reflection-text { font-size: 15px; color: var(--color-sky); line-height: 1.5; }
+.empty { background: var(--ink-800); border: 1px dashed var(--ink-600); border-radius: 12px; padding: 28px 20px; text-align: center; }
+.empty-text { font-size: 16px; color: var(--ink-400); }
+.pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; background: var(--ink-700); color: var(--ink-200); border: 1px solid var(--ink-600); }
+</style></head><body>
+<div>
+  <div class="label">Journal entry card</div>
+  <div class="card">
+    <div class="ts">02:47 AM · drop #014</div>
+    <div class="entry-text">I keep replaying the meeting from Tuesday. One thing I said is looping. It's been three days.</div>
+    <div class="reflection">
+      <div class="reflection-text">Three days is a long time to carry a sentence.</div>
+    </div>
+  </div>
+</div>
+<div>
+  <div class="label">Empty state card</div>
+  <div class="empty">
+    <div class="empty-text">Nothing here yet.</div>
+  </div>
+</div>
+<div>
+  <div class="label">Pill / tag</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <span class="pill">drop #014</span>
+    <span class="pill" style="color:var(--color-sky);border-color:rgba(106,215,254,0.25);">reflected</span>
+    <span class="pill" style="color:var(--color-flush);border-color:rgba(254,170,170,0.25);">unresolved</span>
+  </div>
+</div>
+</body></html>

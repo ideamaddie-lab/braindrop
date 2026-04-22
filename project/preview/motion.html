@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'General Sans';src:url('../fonts/GeneralSans-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;}
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/JetBrainsMono-VariableFont_wght.ttf') format('truetype');font-weight:100 800;font-style:normal;}
+:root{
+  --sky:#6AD7FE;--flush:#FEAAAA;--indigo:#6B5BFF;
+  --ink-900:#0F0C24;--ink-800:#1A1533;--ink-700:#2A2348;
+  --ink-600:#3D3560;--ink-400:#6B6388;--ink-200:#A8A2C0;
+  --paper-100:#F8F5F2;--paper-200:#E8E3DC;
+  --sans:'General Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--ink-900);font-family:var(--sans);padding:24px;display:flex;flex-direction:column;gap:28px;}
+.label{font-size:11px;font-family:var(--mono);color:var(--ink-400);letter-spacing:0.05em;margin-bottom:12px;}
+.demo-box{background:var(--ink-800);border:1px solid var(--ink-600);border-radius:14px;padding:18px 20px;}
+
+/* ─ Demo 1: Entry appear ─ */
+.user-block{margin-bottom:18px;}
+.user-ts{font-family:var(--mono);font-size:11px;color:var(--ink-400);margin-bottom:6px;}
+.user-text{font-size:15px;color:var(--paper-100);line-height:1.55;}
+.refl-label{font-size:11px;font-weight:500;color:var(--sky);letter-spacing:0.03em;margin-bottom:8px;}
+.refl-bar{border-left:2px solid var(--sky);padding-left:14px;}
+.refl-text{
+  font-size:15px;color:var(--sky);line-height:1.55;
+  opacity:0;transform:translateY(8px);
+  transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out);
+}
+.refl-text.on{opacity:1;transform:none;}
+.replay-btn{
+  margin-top:14px;background:transparent;border:1px solid var(--ink-600);
+  border-radius:8px;padding:7px 14px;font-family:var(--sans);font-size:13px;
+  color:var(--ink-200);cursor:pointer;transition:background 200ms,color 200ms;
+}
+.replay-btn:hover{background:var(--ink-700);color:var(--paper-100);}
+
+/* ─ Demo 2: Shimmer ─ */
+.shimmer-label{font-size:11px;font-weight:500;color:var(--sky);letter-spacing:0.03em;margin-bottom:10px;}
+.shimmer-wrap{border-left:2px solid rgba(106,215,254,0.3);padding-left:14px;display:flex;flex-direction:column;gap:8px;}
+.shimmer-line{
+  height:13px;border-radius:7px;
+  background:linear-gradient(90deg,
+    var(--ink-700) 0%,
+    var(--ink-600) 20%,
+    rgba(106,215,254,0.2) 40%,
+    rgba(107,91,255,0.2) 58%,
+    rgba(254,170,170,0.18) 70%,
+    var(--ink-600) 82%,
+    var(--ink-700) 100%
+  );
+  background-size:300% 100%;
+  animation:shimmer 1.8s ease-in-out infinite;
+}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+/* Spec notes */
+.spec{font-size:12px;color:var(--ink-400);line-height:1.6;margin-top:10px;font-family:var(--mono);}
+.spec strong{color:var(--paper-200);}
+</style>
+</head><body>
+
+<div>
+  <div class="label">1 — Entry appear: fade-in + translate-Y 8px (500ms ease-out)</div>
+  <div class="demo-box">
+    <div class="user-block">
+      <div class="user-ts">02:47 AM · drop #015</div>
+      <div class="user-text">I keep replaying the meeting from Tuesday. One thing I said is looping.</div>
+    </div>
+    <div class="refl-label">reflection</div>
+    <div class="refl-bar">
+      <div class="refl-text" id="appear-text">Three days is a long time to carry a sentence. The loop is not the sentence — it's the part of you that's waiting to find out if you're still okay.</div>
+    </div>
+    <button class="replay-btn" onclick="replay()">Replay</button>
+  </div>
+  <div class="spec"><strong>opacity</strong> 0→1 · <strong>translateY</strong> 8px→0 · <strong>duration</strong> 500ms · <strong>easing</strong> ease-out · no bounce</div>
+</div>
+
+<div>
+  <div class="label">2 — AI generating shimmer: gradient Sky→Indigo→Flush, 1.8s cycle</div>
+  <div class="demo-box">
+    <div class="user-ts" style="margin-bottom:14px;">02:47 AM · drop #015</div>
+    <div style="font-size:15px;color:var(--paper-100);line-height:1.55;margin-bottom:16px;">I keep replaying the meeting from Tuesday.</div>
+    <div class="shimmer-label">reflecting…</div>
+    <div class="shimmer-wrap">
+      <div class="shimmer-line" style="width:91%;"></div>
+      <div class="shimmer-line" style="width:76%;"></div>
+      <div class="shimmer-line" style="width:84%;"></div>
+      <div class="shimmer-line" style="width:58%;"></div>
+    </div>
+  </div>
+  <div class="spec"><strong>gradient</strong> Sky→Indigo→Flush · <strong>travel</strong> left→right · <strong>cycle</strong> 1.8s · <strong>easing</strong> ease-in-out · one UI use only</div>
+</div>
+
+<script>
+function reveal() {
+  const t = document.getElementById('appear-text');
+  t.classList.remove('on');
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('on')));
+}
+function replay() {
+  const t = document.getElementById('appear-text');
+  t.classList.remove('on');
+  setTimeout(reveal, 80);
+}
+// Auto-reveal on load
+setTimeout(reveal, 600);
+</script>
+</body></html>

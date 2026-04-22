@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { background: var(--ink-900); padding: 20px; font-family: var(--font-sans); display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.logo-label { font-size: 11px; font-family: var(--font-mono); color: var(--ink-400); letter-spacing: 0.04em; }
+.wordmark { font-size: 22px; font-weight: 500; color: var(--paper-100); letter-spacing: -0.02em; }
+.wordmark span { background: linear-gradient(135deg, #6AD7FE 0%, #6B5BFF 50%, #FEAAAA 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+</style></head><body>
+<div class="logo-wrap">
+  <div class="logo-label">logo mark</div>
+  <img src="../assets/braindrop-logo.png" width="80" height="80" alt="Braindrop logo mark" style="display:block;">
+</div>
+<div class="logo-wrap">
+  <div class="logo-label">mark + wordmark</div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <img src="../assets/braindrop-logo.png" width="40" height="40" alt="Braindrop logo">
+    <span class="wordmark">braindrop</span>
+  </div>
+</div>
+<div class="logo-wrap">
+  <div class="logo-label">wordmark only</div>
+  <span class="wordmark">braindrop</span>
+</div>
+<div class="logo-wrap" style="background:var(--ink-800);padding:16px 24px;border-radius:12px;border:1px solid var(--ink-600);">
+  <div class="logo-label">on card surface</div>
+  <img src="../assets/braindrop-logo.png" width="48" height="48" alt="Braindrop logo">
+</div>
+<div style="margin-top:8px;width:100%;font-size:12px;color:var(--ink-400);line-height:1.6;">
+  Gradient (Sky→Indigo→Flush) is reserved for the logo mark only. Never as background wash or button fill. Logo mark is a teardrop shape with the full brand gradient.
+</div>
+</body></html>

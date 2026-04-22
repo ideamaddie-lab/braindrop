@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'General Sans';src:url('../fonts/GeneralSans-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;}
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/JetBrainsMono-VariableFont_wght.ttf') format('truetype');font-weight:100 800;font-style:normal;}
+:root{
+  --ink-900:#0F0C24;--ink-700:#2A2348;--ink-600:#3D3560;--ink-400:#6B6388;--ink-200:#A8A2C0;
+  --paper-100:#F8F5F2;--paper-200:#E8E3DC;
+  --indigo:#6B5BFF;--sky:#6AD7FE;
+  --sans:'General Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--ink-900);padding:20px 24px;font-family:var(--sans);}
+.section-label{font-size:11px;font-family:var(--mono);color:var(--ink-400);letter-spacing:0.05em;margin-bottom:12px;}
+.grid{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border-radius:8px;min-width:64px;cursor:default;transition:background 200ms;}
+.icon-cell:hover{background:var(--ink-700);}
+.icon-cell i{display:flex;}
+.icon-cell span{font-size:9px;font-family:var(--mono);color:var(--ink-400);text-align:center;line-height:1.3;}
+.divider{height:1px;background:var(--ink-600);margin:4px 0 16px;}
+.spec-row{display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+.spec-item{display:flex;align-items:center;gap:8px;}
+.spec-label{font-size:12px;color:var(--ink-200);}
+.spec-val{font-size:12px;font-family:var(--mono);color:var(--paper-200);}
+.state-row{display:flex;gap:20px;align-items:center;margin-top:12px;}
+.state{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.state-label{font-size:10px;font-family:var(--mono);color:var(--ink-400);}
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head><body>
+
+<div class="section-label">Lucide icons — 1.5px stroke, 24px default</div>
+<div class="grid" id="icons"></div>
+
+<div class="divider"></div>
+<div class="section-label">Color states</div>
+<div class="state-row">
+  <div class="state">
+    <i data-lucide="home" style="color:var(--paper-100);" width="22" height="22" stroke-width="1.5"></i>
+    <span class="state-label">active<br>Paper 100</span>
+  </div>
+  <div class="state">
+    <i data-lucide="home" style="color:var(--paper-200);" width="22" height="22" stroke-width="1.5"></i>
+    <span class="state-label">default<br>Paper 200</span>
+  </div>
+  <div class="state">
+    <i data-lucide="home" style="color:var(--ink-200);" width="22" height="22" stroke-width="1.5"></i>
+    <span class="state-label">inactive<br>Ink 200</span>
+  </div>
+  <div class="state">
+    <i data-lucide="home" style="color:var(--sky);" width="22" height="22" stroke-width="1.5"></i>
+    <span class="state-label">AI accent<br>Sky</span>
+  </div>
+  <div class="state">
+    <i data-lucide="plus" style="color:var(--paper-100);" width="22" height="22" stroke-width="1.5"></i>
+    <span class="state-label">CTA bg<br>Indigo btn</span>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:16px;"></div>
+<div class="section-label">Spec</div>
+<div class="spec-row">
+  <div class="spec-item"><span class="spec-label">Stroke</span><span class="spec-val">1.5px</span></div>
+  <div class="spec-item"><span class="spec-label">Default size</span><span class="spec-val">24px</span></div>
+  <div class="spec-item"><span class="spec-label">Dense UI</span><span class="spec-val">20px</span></div>
+  <div class="spec-item"><span class="spec-label">Inline/caption</span><span class="spec-val">16px</span></div>
+  <div class="spec-item"><span class="spec-label">Style</span><span class="spec-val">stroke only — no fill</span></div>
+</div>
+
+<script>
+const icons = ['home','plus','arrow-left','x','user','settings','trash-2','chevron-right','ellipsis-vertical','clock','search','menu','check','moon','sun','lock','unlock','log-out','eye','eye-off','edit-3','copy','share','bookmark','calendar','tag','filter','grid','list','heart'];
+const grid = document.getElementById('icons');
+icons.forEach(name => {
+  const cell = document.createElement('div');
+  cell.className = 'icon-cell';
+  cell.innerHTML = `<i data-lucide="${name}" style="color:var(--paper-200);" width="22" height="22" stroke-width="1.5"></i><span>${name}</span>`;
+  grid.appendChild(cell);
+});
+lucide.createIcons();
+</script>
+</body></html>
