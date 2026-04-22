@@ -1,25 +1,40 @@
-# CODING AGENTS: READ THIS FIRST
+# Braindrop
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+AI-reflective journaling app — React + Vite implementation of the Braindrop design system.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+## Run locally
 
-## What you should do — IMPORTANT
+Requires Node.js 18+.
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+```bash
+npm install
+npm run dev
+```
 
-**Find the primary design file under `project/` and read it top to bottom.** The chat transcripts will tell you which file the user was last iterating on. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+Open [http://localhost:3000](http://localhost:3000).
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+## Build
 
-## About the design files
+```bash
+npm run build     # outputs to dist/
+npm run preview   # preview the built app
+```
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+## Structure
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+```
+src/
+  App.jsx           Router between Landing and the Journal app
+  index.css         Design tokens, typography, global keyframes
+  main.jsx          Entry
+  views/
+    Landing.jsx     Marketing site (hero, steps, voice, FAQ, footer)
+    JournalApp.jsx  Journaling app: empty, history, compose, generating, reflection, detail
+public/
+  fonts/            General Sans + JetBrains Mono (variable)
+  braindrop-logo.png
+project/            Original design handoff bundle (prototypes, brand brief)
+chats/              Design conversation transcripts
+```
 
-## Bundle contents
-
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Braindrop Design System` project files (HTML prototypes, assets, components)
+Entries persist to `localStorage`. The AI "reflection" is deterministic based on text hash — swap `getReflection()` in `JournalApp.jsx` for a real API call when a backend is wired up.
