@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Braindrop — Reel</title>
+<meta name="description" content="A brand reel for Braindrop. One loop. One idea. A mirror, not a coach.">
+<style>
+@font-face{font-family:'General Sans';src:url('/fonts/GeneralSans-Variable.ttf') format('truetype');font-weight:100 900;font-display:swap;}
+@font-face{font-family:'JetBrains Mono';src:url('/fonts/JetBrainsMono-VariableFont_wght.ttf') format('truetype');font-weight:100 800;font-display:swap;}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --sky:#6AD7FE;--flush:#FEAAAA;--indigo:#6B5BFF;
+  --ink-900:#0F0C24;--ink-800:#1A1533;--ink-700:#2A2348;
+  --ink-600:#3D3560;--ink-400:#6B6388;--ink-200:#A8A2C0;
+  --paper-100:#F8F5F2;--paper-200:#E8E3DC;
+  --sans:'General Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+html,body{height:100%;}
+body{
+  background:var(--ink-900);color:var(--paper-100);font-family:var(--sans);
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── STAGE ───────────────────────────────────────────── */
+.stage{
+  position:relative;width:100%;max-width:1080px;aspect-ratio:16/9;
+  overflow:hidden;border-radius:0;
+  display:flex;align-items:center;justify-content:center;
+}
+@media (max-width:720px){
+  .stage{aspect-ratio:9/16;max-width:420px;max-height:94vh;}
+}
+
+/* Ambient glow */
+.ambient{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(107,91,255,0.18) 0%,transparent 55%);
+  pointer-events:none;z-index:0;
+  animation:pulse 5s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:0.7;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.08);}
+}
+
+/* Every frame stacks */
+.frame{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  padding:6%;text-align:center;
+  opacity:0;
+}
+
+/* ── FRAME 1: Logo intro ─────────────────────────────── */
+.frame-1{animation:f1 16s linear infinite;}
+@keyframes f1{
+  0%{opacity:0;}
+  2%{opacity:1;}
+  15%{opacity:1;}
+  20%{opacity:0;}
+  100%{opacity:0;}
+}
+.logo-big{
+  width:120px;height:120px;
+  opacity:0;transform:scale(0.9);
+  animation:logo-in 16s var(--ease-out) infinite;
+}
+@keyframes logo-in{
+  0%{opacity:0;transform:scale(0.85);}
+  3%{opacity:1;transform:scale(1);}
+  17%{opacity:1;transform:scale(1);}
+  20%{opacity:0;transform:scale(1);}
+  100%{opacity:0;}
+}
+.wordmark{
+  margin-top:24px;font-size:clamp(20px,2.4vw,30px);font-weight:500;
+  letter-spacing:-0.02em;color:var(--paper-100);
+  opacity:0;animation:word-in 16s var(--ease-out) infinite;
+}
+@keyframes word-in{
+  0%,5%{opacity:0;transform:translateY(6px);}
+  8%{opacity:1;transform:translateY(0);}
+  17%{opacity:1;}
+  20%{opacity:0;}
+  100%{opacity:0;}
+}
+
+/* ── FRAME 2: Tagline ────────────────────────────────── */
+.frame-2{animation:f2 16s linear infinite;}
+@keyframes f2{
+  0%,20%{opacity:0;}
+  22%{opacity:1;}
+  38%{opacity:1;}
+  42%{opacity:0;}
+  100%{opacity:0;}
+}
+.tagline{
+  font-size:clamp(32px,5.5vw,64px);font-weight:500;line-height:1.1;
+  letter-spacing:-0.025em;max-width:900px;
+}
+.tagline .em-gradient{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--sky) 0%,var(--indigo) 50%,var(--flush) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ── FRAME 3: Drop → Shimmer → Reflection ────────────── */
+.frame-3{animation:f3 16s linear infinite;}
+@keyframes f3{
+  0%,42%{opacity:0;}
+  44%{opacity:1;}
+  82%{opacity:1;}
+  85%{opacity:0;}
+  100%{opacity:0;}
+}
+.card-stack{width:100%;max-width:480px;text-align:left;}
+.card-drop{
+  background:var(--ink-800);border:1px solid var(--ink-600);
+  border-radius:14px;padding:18px 20px;margin-bottom:22px;
+  opacity:0;transform:translateY(10px);
+  animation:card-in 16s var(--ease-out) infinite;
+}
+@keyframes card-in{
+  0%,44%{opacity:0;transform:translateY(10px);}
+  47%{opacity:1;transform:translateY(0);}
+  82%{opacity:1;}
+  85%{opacity:0;}
+  100%{opacity:0;}
+}
+.card-ts{font-family:var(--mono);font-size:11px;color:var(--ink-400);margin-bottom:8px;letter-spacing:0.04em;}
+.card-body{font-size:15px;color:var(--paper-100);line-height:1.55;}
+
+.refl-label{
+  font-size:11px;font-weight:500;color:var(--sky);letter-spacing:0.05em;
+  margin-bottom:10px;text-transform:lowercase;
+  opacity:0;animation:label-in 16s linear infinite;
+}
+@keyframes label-in{
+  0%,48%{opacity:0;}
+  50%{opacity:1;}
+  82%{opacity:1;}
+  85%{opacity:0;}
+  100%{opacity:0;}
+}
+
+.refl-box{border-left:2px solid var(--sky);padding-left:18px;min-height:50px;position:relative;}
+.refl-shimmer{
+  opacity:0;
+  animation:shimmer-show 16s linear infinite;
+}
+@keyframes shimmer-show{
+  0%,50%{opacity:0;}
+  52%{opacity:1;}
+  66%{opacity:1;}
+  68%{opacity:0;}
+  100%{opacity:0;}
+}
+.s-line{
+  height:13px;border-radius:7px;margin-bottom:8px;
+  background:linear-gradient(90deg,var(--ink-700) 0%,var(--ink-600) 25%,rgba(106,215,254,0.25) 50%,rgba(107,91,255,0.25) 65%,rgba(254,170,170,0.2) 75%,var(--ink-600) 85%,var(--ink-700) 100%);
+  background-size:300% 100%;
+  animation:shimmer-bg 1.9s ease-in-out infinite;
+}
+.s-line:nth-child(1){width:88%;}
+.s-line:nth-child(2){width:72%;}
+.s-line:nth-child(3){width:55%;}
+@keyframes shimmer-bg{0%{background-position:100% 0;}100%{background-position:-100% 0;}}
+
+.refl-text{
+  font-size:15px;color:var(--sky);line-height:1.6;
+  opacity:0;transform:translateY(6px);
+  animation:refl-in 16s linear infinite;
+}
+@keyframes refl-in{
+  0%,68%{opacity:0;transform:translateY(6px);}
+  70%{opacity:1;transform:translateY(0);}
+  82%{opacity:1;}
+  85%{opacity:0;}
+  100%{opacity:0;}
+}
+
+/* ── FRAME 4: Wordmark outro ─────────────────────────── */
+.frame-4{animation:f4 16s linear infinite;}
+@keyframes f4{
+  0%,85%{opacity:0;}
+  87%{opacity:1;}
+  97%{opacity:1;}
+  100%{opacity:0;}
+}
+.outro{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.outro img{width:64px;height:64px;}
+.outro-word{font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-0.02em;}
+.outro-sub{font-family:var(--mono);font-size:12px;color:var(--ink-400);letter-spacing:0.08em;text-transform:lowercase;margin-top:4px;}
+
+/* ── TOP BAR (out-of-stage chrome) ───────────────────── */
+.chrome-top{
+  position:fixed;top:20px;left:20px;right:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:11px;color:var(--ink-400);
+  letter-spacing:0.08em;pointer-events:none;z-index:10;
+}
+.chrome-top a{color:var(--ink-200);pointer-events:auto;text-decoration:none;transition:color 200ms var(--ease);}
+.chrome-top a:hover{color:var(--paper-100);}
+.rec{display:flex;align-items:center;gap:8px;}
+.rec-dot{width:6px;height:6px;border-radius:50%;background:var(--flush);animation:blink 1.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+</style>
+</head>
+<body>
+
+<div class="chrome-top">
+  <div class="rec"><div class="rec-dot"></div><span>loop · 16s</span></div>
+  <a href="/promo.html">← promo</a>
+</div>
+
+<div class="stage">
+  <div class="ambient"></div>
+
+  <!-- FRAME 1: Logo intro -->
+  <div class="frame frame-1">
+    <img src="/braindrop-logo.png" alt="" class="logo-big">
+    <div class="wordmark">Braindrop</div>
+  </div>
+
+  <!-- FRAME 2: Tagline -->
+  <div class="frame frame-2">
+    <h1 class="tagline">A mirror for the <span class="em-gradient">2am spiral.</span></h1>
+  </div>
+
+  <!-- FRAME 3: Drop → Shimmer → Reflection -->
+  <div class="frame frame-3">
+    <div class="card-stack">
+      <div class="card-drop">
+        <div class="card-ts">02:47 AM · drop #014</div>
+        <div class="card-body">i keep replaying what i said in the meeting and i can't tell if i actually messed up.</div>
+      </div>
+      <div class="refl-label">reflection</div>
+      <div class="refl-box">
+        <div class="refl-shimmer">
+          <div class="s-line"></div>
+          <div class="s-line"></div>
+          <div class="s-line"></div>
+        </div>
+        <div class="refl-text">That thought's been circling for a while. The question underneath might not be about the meeting.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAME 4: Outro -->
+  <div class="frame frame-4">
+    <div class="outro">
+      <img src="/braindrop-logo.png" alt="">
+      <div class="outro-word">Braindrop</div>
+      <div class="outro-sub">coming soon · ios · android · web</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

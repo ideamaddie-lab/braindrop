@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study — Building Braindrop</title>
+<meta name="description" content="Designing and shipping a calmer kind of journaling app. Problem, approach, outcome.">
+<style>
+@font-face{font-family:'General Sans';src:url('/fonts/GeneralSans-Variable.ttf') format('truetype');font-weight:100 900;font-display:swap;}
+@font-face{font-family:'General Sans';src:url('/fonts/GeneralSans-VariableItalic.ttf') format('truetype');font-weight:100 900;font-style:italic;font-display:swap;}
+@font-face{font-family:'JetBrains Mono';src:url('/fonts/JetBrainsMono-VariableFont_wght.ttf') format('truetype');font-weight:100 800;font-display:swap;}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --sky:#6AD7FE;--flush:#FEAAAA;--indigo:#6B5BFF;
+  --ink-900:#0F0C24;--ink-800:#1A1533;--ink-700:#2A2348;
+  --ink-600:#3D3560;--ink-400:#6B6388;--ink-200:#A8A2C0;
+  --paper-100:#F8F5F2;--paper-200:#E8E3DC;--paper-400:#C0B8AD;
+  --sans:'General Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+html,body{background:var(--ink-900);color:var(--paper-100);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-wrap:pretty;}
+body{min-height:100vh;}
+a{color:inherit;text-decoration:none;}
+
+/* ── TOP NAV ─────────────────────────────────────────── */
+.topnav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(15,12,36,0.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--ink-600);
+  padding:14px 28px;display:flex;align-items:center;justify-content:space-between;
+}
+.topnav-left{display:flex;align-items:center;gap:10px;}
+.topnav-left img{width:22px;height:22px;}
+.topnav-left span{font-size:14px;font-weight:500;letter-spacing:-0.01em;}
+.topnav-right{display:flex;gap:20px;font-family:var(--mono);font-size:12px;color:var(--ink-400);letter-spacing:0.04em;}
+.topnav-right a{transition:color 200ms var(--ease);}
+.topnav-right a:hover{color:var(--paper-100);}
+
+/* ── ARTICLE ─────────────────────────────────────────── */
+article{max-width:720px;margin:0 auto;padding:72px 24px 64px;}
+
+.kicker{
+  font-family:var(--mono);font-size:11px;color:var(--ink-400);
+  letter-spacing:0.08em;text-transform:lowercase;margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.kicker::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--sky);}
+
+h1{
+  font-size:clamp(36px,5vw,56px);font-weight:500;line-height:1.08;
+  letter-spacing:-0.025em;margin-bottom:20px;
+}
+.dek{
+  font-size:clamp(18px,1.8vw,22px);color:var(--ink-200);
+  line-height:1.55;max-width:580px;margin-bottom:40px;font-weight:400;
+}
+
+.byline{
+  display:flex;gap:20px;padding:18px 0 22px;
+  border-top:1px solid var(--ink-600);border-bottom:1px solid var(--ink-600);
+  font-family:var(--mono);font-size:12px;color:var(--ink-400);letter-spacing:0.04em;
+  margin-bottom:48px;
+}
+.byline span{color:var(--paper-200);}
+
+/* ── SECTION ─────────────────────────────────────────── */
+h2{
+  font-size:28px;font-weight:500;letter-spacing:-0.02em;line-height:1.2;
+  margin:56px 0 18px;
+}
+h3{
+  font-size:17px;font-weight:500;letter-spacing:-0.01em;
+  margin:32px 0 10px;color:var(--paper-100);
+}
+p{
+  font-size:17px;color:var(--paper-200);line-height:1.7;
+  margin-bottom:18px;max-width:65ch;
+}
+p em{color:var(--flush);font-style:italic;}
+.lead{font-size:19px;color:var(--paper-100);}
+
+ul{padding-left:22px;margin-bottom:18px;max-width:65ch;}
+ul li{font-size:17px;color:var(--paper-200);line-height:1.65;margin-bottom:8px;}
+ul li::marker{color:var(--ink-400);}
+
+/* ── PULL QUOTE ──────────────────────────────────────── */
+.pull{
+  margin:40px 0;padding:10px 0 10px 28px;
+  border-left:2px solid var(--sky);
+  font-size:22px;color:var(--sky);line-height:1.45;
+  letter-spacing:-0.01em;font-weight:400;
+  max-width:620px;
+}
+
+/* ── STAT ROW ────────────────────────────────────────── */
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin:40px 0;border-top:1px solid var(--ink-600);border-bottom:1px solid var(--ink-600);
+}
+.stat{padding:28px 20px;border-right:1px solid var(--ink-600);}
+.stat:last-child{border-right:none;}
+.stat-num{font-size:40px;font-weight:500;letter-spacing:-0.02em;color:var(--paper-100);line-height:1;margin-bottom:8px;}
+.stat-label{font-family:var(--mono);font-size:11px;color:var(--ink-400);letter-spacing:0.06em;text-transform:lowercase;}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr;}
+  .stat{border-right:none;border-bottom:1px solid var(--ink-600);}
+  .stat:last-child{border-bottom:none;}
+}
+
+/* ── COMPARE (do / don't) ────────────────────────────── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+@media (max-width:640px){.compare{grid-template-columns:1fr;}}
+.compare-col{
+  padding:22px;border-radius:12px;border:1px solid var(--ink-600);
+  background:var(--ink-800);
+}
+.compare-col h4{font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:lowercase;margin-bottom:12px;font-family:var(--mono);}
+.compare-col.yes h4{color:var(--sky);}
+.compare-col.no h4{color:var(--flush);}
+.compare-col ul{padding:0;list-style:none;margin:0;}
+.compare-col ul li{
+  font-size:14px;color:var(--paper-200);padding:6px 0;line-height:1.5;
+  border-bottom:1px solid var(--ink-600);
+}
+.compare-col ul li:last-child{border-bottom:none;}
+
+/* ── COLOR STRIP ─────────────────────────────────────── */
+.palette{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  margin:28px 0;
+}
+.pal{
+  padding:24px 18px 20px;border-radius:12px;
+  border:1px solid var(--ink-600);background:var(--ink-800);
+  position:relative;overflow:hidden;
+}
+.pal::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+}
+.pal-sky::before{background:var(--sky);}
+.pal-flush::before{background:var(--flush);}
+.pal-indigo::before{background:var(--indigo);}
+.pal-name{font-size:14px;font-weight:500;color:var(--paper-100);margin-bottom:4px;margin-top:6px;}
+.pal-hex{font-family:var(--mono);font-size:11px;color:var(--ink-400);letter-spacing:0.04em;margin-bottom:10px;}
+.pal-use{font-size:12px;color:var(--ink-200);line-height:1.45;}
+@media (max-width:640px){.palette{grid-template-columns:1fr;}}
+
+/* ── CTA BLOCK ───────────────────────────────────────── */
+.cta-block{
+  margin:64px 0 0;padding:40px;
+  border:1px solid var(--ink-600);border-radius:16px;
+  background:radial-gradient(ellipse at top left,rgba(107,91,255,0.12),transparent 60%);
+}
+.cta-block h3{font-size:24px;font-weight:500;letter-spacing:-0.02em;margin:0 0 10px;}
+.cta-block p{font-size:15px;color:var(--ink-200);margin-bottom:22px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  padding:12px 20px;border-radius:10px;border:none;cursor:pointer;
+  transition:filter 250ms var(--ease),background 250ms var(--ease);
+  color:var(--paper-100);letter-spacing:-0.005em;margin-right:10px;
+}
+.btn-primary{background:var(--indigo);}
+.btn-primary:hover{filter:brightness(1.12);}
+.btn-ghost{background:transparent;color:var(--paper-200);border:1px solid var(--ink-600);}
+.btn-ghost:hover{background:var(--ink-800);color:var(--paper-100);}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{
+  max-width:720px;margin:48px auto 0;padding:32px 24px 48px;
+  border-top:1px solid var(--ink-600);
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:12px;color:var(--ink-400);letter-spacing:0.04em;
+  flex-wrap:wrap;gap:14px;
+}
+footer a{transition:color 200ms var(--ease);}
+footer a:hover{color:var(--paper-100);}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="/" class="topnav-left">
+    <img src="/braindrop-logo.png" alt="">
+    <span>Braindrop</span>
+  </a>
+  <div class="topnav-right">
+    <a href="/promo.html">promo</a>
+    <a href="/reel.html">reel</a>
+    <a href="/">demo</a>
+  </div>
+</nav>
+
+<article>
+  <div class="kicker">case study · 2026</div>
+  <h1>Building Braindrop: a calmer kind of journaling.</h1>
+  <p class="dek">Designing a product for people who don't want another wellness app — and shipping it without a single exclamation point.</p>
+
+  <div class="byline">
+    <div>role <span>brand · design · build</span></div>
+    <div>scope <span>ios · android · web</span></div>
+    <div>status <span>coming soon</span></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p class="lead">Journaling apps talk to you like a high school guidance counselor. Prompts. Streaks. "Way to go." Badges for writing three sentences about your day.</p>
+  <p>None of it helps at 2am, when the thought is already on its fourteenth lap and what you actually need is for someone to stop trying to fix you.</p>
+
+  <div class="pull">At 2am you don't need a coach. You need someone who just lets you finish the sentence.</div>
+
+  <p>The target user: late-night anxious thinkers. Gen Z and young millennials, 20 to 32. Already tired. Already activated. Not looking to be optimized.</p>
+
+  <h2>The approach</h2>
+  <p>Braindrop is a <em>mirror, not a coach.</em> You dump the spiraling, unfiltered thought. The AI reflects it back calmer, clearer. It names what's underneath the thought without solving it.</p>
+  <p>Every product decision ran through a single filter: <em>would this feel intrusive at 2am?</em> If yes, we cut it.</p>
+
+  <h3>What survived the filter</h3>
+  <ul>
+    <li>A text box. A submit button.</li>
+    <li>A reflection, written in the voice of a dry, quiet friend.</li>
+    <li>A chronological history. No folders. No tags.</li>
+  </ul>
+
+  <h3>What didn't</h3>
+  <ul>
+    <li>Streaks, badges, points, daily reminders.</li>
+    <li>Mood scores, sentiment analysis, anything measuring you.</li>
+    <li>Onboarding that asks what your goals are.</li>
+    <li>The word "journey." Ever.</li>
+  </ul>
+
+  <h2>The system</h2>
+  <p>Built from a brand brief, not a Figma. Dark-first, typography-led. Whitespace carries the emotional weight.</p>
+
+  <h3>Color</h3>
+  <p>Three accent colors with strict roles. Never stacked on the same screen. The rest of the UI is a five-step Ink scale and a three-step Paper scale — value shifts create hierarchy instead of color noise.</p>
+
+  <div class="palette">
+    <div class="pal pal-sky">
+      <div class="pal-name">Sky</div>
+      <div class="pal-hex">#6AD7FE</div>
+      <div class="pal-use">AI reflection · calm · exhale. Never a CTA.</div>
+    </div>
+    <div class="pal pal-flush">
+      <div class="pal-name">Flush</div>
+      <div class="pal-hex">#FEAAAA</div>
+      <div class="pal-use">Human input · warmth · activated thought.</div>
+    </div>
+    <div class="pal pal-indigo">
+      <div class="pal-name">Indigo</div>
+      <div class="pal-hex">#6B5BFF</div>
+      <div class="pal-use">Action. The workhorse for every CTA.</div>
+    </div>
+  </div>
+
+  <h3>Type</h3>
+  <p>General Sans for everything. JetBrains Mono for timestamps and metadata only. Never bold. Never all caps. Nine sizes, fixed tracking rules, no exceptions.</p>
+
+  <h3>Motion</h3>
+  <p>300 to 500ms. Soft ease-in-out. No bounce, no spring, no overshoot. Transitions feel like breath.</p>
+
+  <h3>Voice</h3>
+  <p>Every piece of copy passed a test:</p>
+  <div class="compare">
+    <div class="compare-col yes">
+      <h4>braindrop</h4>
+      <ul>
+        <li>"Nothing here yet."</li>
+        <li>"Saved."</li>
+        <li>"Start a drop"</li>
+        <li>"That thought's been circling for a while."</li>
+        <li>"Okay. What's actually underneath that?"</li>
+      </ul>
+    </div>
+    <div class="compare-col no">
+      <h4>not braindrop</h4>
+      <ul>
+        <li>"Ready to start?"</li>
+        <li>"Great job! Entry saved ✨"</li>
+        <li>"Begin Your Journey"</li>
+        <li>"I hear you — let's unpack that."</li>
+        <li>"You've got this!"</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>The outcome</h2>
+  <p>A full design system, two UI kits, and a deployed web demo — shipped from brand brief to working product.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">17</div>
+      <div class="stat-label">design system cards</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">9</div>
+      <div class="stat-label">mobile screens</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">exclamation points</div>
+    </div>
+  </div>
+
+  <h3>What I'd do differently</h3>
+  <ul>
+    <li>Test the reflection voice with real users earlier. The hardest part isn't the UI — it's writing AI output that reads as honest without reading as therapy.</li>
+    <li>Prototype the 2am state. A design that looks right at noon can feel different at 3am, eyes tired, room dark.</li>
+    <li>Ship the mobile app first. The web experience is a companion, not the entry point.</li>
+  </ul>
+
+  <div class="cta-block">
+    <h3>Try the working demo.</h3>
+    <p>Type something. Watch it come back calmer. Entries save locally in your browser.</p>
+    <a href="/" class="btn btn-primary">Open the app</a>
+    <a href="/promo.html" class="btn btn-ghost">See the promo</a>
+  </div>
+</article>
+
+<footer>
+  <div>braindrop · 2026</div>
+  <div style="display:flex;gap:18px;">
+    <a href="/">demo</a>
+    <a href="/promo.html">promo</a>
+    <a href="/reel.html">reel</a>
+  </div>
+</footer>
+
+</body>
+</html>
